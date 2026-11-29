@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Revela app icon</title>
+  <!-- One squeegee edge splits dull satin (before) from deep gloss (after); a fastback roofline is reflected in the gloss. -->
+    <defs>
+      <clipPath id="ra-sq"><rect width="1024" height="1024" rx="228"/></clipPath>
+      <clipPath id="ra-gloss"><polygon points="652,0 1024,0 1024,1024 372,1024"/></clipPath>
+      <clipPath id="ra-matte"><polygon points="0,0 652,0 372,1024 0,1024"/></clipPath>
+      <linearGradient id="ra-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#1f2126"/></linearGradient>
+      <linearGradient id="ra-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a24"/><stop offset=".55" stop-color="#05070a"/><stop offset="1" stop-color="#010102"/></linearGradient>
+      <linearGradient id="ra-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#e8f9ff" stop-opacity=".9"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#bfefff" stop-opacity=".4"/></linearGradient>
+      <filter id="ra-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .48  0 0 0 0 .44  0 0 0 .22 0"/></filter>
+      <filter id="ra-soft"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="ra-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    </defs>
+    <g clip-path="url(#ra-sq)">
+      <!-- before: satin, dull, grainy -->
+      <g clip-path="url(#ra-matte)"><rect width="1024" height="1024" fill="url(#ra-m)"/><rect width="1024" height="1024" filter="url(#ra-grain)"/></g>
+      <!-- after: deep gloss with a showroom light strip following a fastback shoulder -->
+      <g clip-path="url(#ra-gloss)">
+        <rect width="1024" height="1024" fill="url(#ra-g)"/>
+        <ellipse cx="840" cy="300" rx="320" ry="240" fill="#5ee6ff" opacity=".10"/>
+        <path d="M300 720 Q420 680 520 664 Q600 590 690 556 Q760 534 840 540 Q930 550 1010 610 Q1050 626 1090 640" fill="none" stroke="#bfefff" stroke-width="70" stroke-linecap="round" filter="url(#ra-soft)" opacity=".28"/>
+        <path d="M300 720 Q420 680 520 664 Q600 590 690 556 Q760 534 840 540 Q930 550 1010 610 Q1050 626 1090 640" fill="none" stroke="url(#ra-band)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M610 650 Q680 598 760 586 Q840 580 910 620 Z" fill="#8fdcf2" opacity=".14"/>
+        <path d="M300 810 Q620 772 1090 800" fill="none" stroke="#cfeffc" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      <!-- the squeegee edge -->
+      <line x1="652" y1="-20" x2="366" y2="1044" stroke="#5ee6ff" stroke-width="30" filter="url(#ra-glow)" opacity=".55"/>
+      <line x1="652" y1="-20" x2="366" y2="1044" stroke="#030405" stroke-width="22"/>
+      <line x1="663" y1="-20" x2="377" y2="1044" stroke="#7ff0ff" stroke-width="5"/>
+            <rect width="1024" height="1024" rx="228" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="4"/>
+    </g>
+  </svg>
