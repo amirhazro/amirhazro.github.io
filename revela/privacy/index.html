@@ -33,7 +33,7 @@
       </div>
       <h1>Privacy Policy</h1>
       <ul class="meta">
-        <li><strong>Last updated:</strong> 29 November 2026</li>
+        <li><strong>Last updated:</strong> 25 December 2026</li>
         <li><strong>Applies to:</strong> Revela for Android (app.revela)</li>
         <li><strong>Publisher:</strong> amirhazro, independent developer</li>
       </ul>
@@ -66,23 +66,27 @@
 <section id="data">
   <h2>Information stored on your device</h2>
   <ul>
-    <li>Business and operator details you enter, contact information and an optional logo.</li>
+    <li>Business and operator details you enter, contact information, your currency and tax settings, and an optional logo.</li>
+    <li>From version 0.4.0, if you choose to add them: a customer’s phone number and email address, a booking date and time, your own names for photo areas, and a note that a job is paid or part paid, with the method and date.</li>
     <li>Customer and vehicle labels, service packages, quotes, amounts, findings, scope changes, tasks, care notes, acknowledgements and device-recorded dates.</li>
     <li>Photos you capture or select, report images and generated PDF documents.</li>
     <li>Preferences, onboarding state, saved care templates and a local allowance ledger. Opaque consumed-job references may remain after a job is deleted to preserve the free allowance.</li>
+    <li>If you use Revela Pro, the date of the last successful subscription check, the end date of the subscription period and the latest time seen on the phone’s clock, so Pro can work without a connection for a limited time. These are not included in Revela backups.</li>
   </ul>
-  <p>These records support the features you use; they are not a server-hosted customer database. You are responsible for having permission to record and share other people's information. Device-recorded acknowledgements do not independently verify customer identity or time.</p>
+  <p>Customer phone numbers and emails, booking dates and payment notes are not placed on quotes or reports. They are included in encrypted backups you create. These records support the features you use; they are not a server-hosted customer database. You are responsible for having permission to record and share other people's information. Device-recorded acknowledgements do not independently verify customer identity or time.</p>
 </section>
 
 <section id="photos">
   <h2>Photos and permissions</h2>
   <p>Camera access is used when you choose to take a condition photo. The system picker provides images you select. Permissions can be revoked in Android settings. Revela does not request access to your contacts, microphone, messages or device location.</p>
+  <p>For finished or canceled jobs you select, you can delete the full-size original photos and keep only the smaller report copies. This is permanent on your phone and does not affect copies you already exported or backed up.</p>
   <p>Original photos may already contain location, device and time metadata. Exporting an original can share that metadata. Report derivatives and normalized logos are processed on-device; review your images and export warnings before sharing.</p>
 </section>
 
 <section id="sharing">
   <h2>Exports and sharing</h2>
-  <p>When you choose to share a PDF, original photo, diagnostic attachment or encrypted backup, the file goes to the app, provider or recipient you select. Their privacy practices apply to those copies. PDF and original-photo exports are not password-encrypted by Revela and may contain customer or business details.</p>
+  <p>When you choose to share a quote as text, a before and after picture, a PDF, an original photo, a diagnostic attachment or an encrypted backup, it goes to the app, provider or recipient you select. Their privacy practices apply to those copies. PDF and original-photo exports are not password-encrypted by Revela and may contain customer or business details.</p>
+  <p>If you tap Call, Text, Email or Add to calendar on a job, Revela opens your phone’s own app and passes it only what it needs: the phone number, the email address, or a title with the vehicle and customer label and the booking time. Revela does not place the call, send the message or save the event; you do that in the other app, whose privacy practices then apply. Calendar events may be synced by your calendar provider. Revela does not read your contacts, messages, call history or calendar.</p>
   <p>Opening a share sheet is not proof of delivery. Deleting a local record cannot remove copies already shared or saved outside Revela. We do not sell your job data or use it for advertising.</p>
 </section>
 
@@ -95,7 +99,7 @@
 
 <section id="billing">
   <h2>Subscriptions and RevenueCat</h2>
-  <p>Revela Pro is an optional auto-renewing subscription sold through Google Play. We use RevenueCat, Inc. as our service provider to validate purchases and keep track of subscription status. Revela contacts RevenueCat when you open the plans screen or the start-job screen, when you buy or restore a subscription, and each time you start a new job on Pro, so it can confirm the subscription is active.</p>
+  <p>Revela Pro is an optional auto-renewing subscription sold through Google Play. We use RevenueCat, Inc. as our service provider to validate purchases and keep track of subscription status. Revela contacts RevenueCat when you open the plans screen or the start-job screen, when you buy or restore a subscription, and each time you start a new job on Pro, so it can confirm the subscription is active. From version 0.4.0, if there is no connection, Revela relies for up to 14 days on the last check saved on your phone, as described above.</p>
   <p>These requests include an anonymous app-user identifier created by the RevenueCat SDK on your device, Google Play purchase tokens and receipts, the subscription product, its status and dates, and technical request information such as app and operating-system version, IP address and store country. We do not send RevenueCat your name, email address, business details, customer or vehicle information, job records or photos, and we turn off the SDK's optional device-identifier collection and diagnostics. RevenueCat keeps subscription records on our behalf for as long as needed to provide the subscription and meet its legal obligations.</p>
   <p>Free passes, already-started jobs and existing records work offline. To cancel a subscription, use Google Play: Payments &amp; subscriptions › Subscriptions.</p>
   <p>Google Play handles any store payment information under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. RevenueCat describes its practices in its <a href="https://www.revenuecat.com/privacy">privacy policy</a>. Revela does not receive your payment-card number.</p>
