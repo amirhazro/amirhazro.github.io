@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Resize Photo to 50KB Online Free | PixelFit</title>
+<meta name="description" content="Resize a photo to 50KB, 20KB, 100KB or any size for an online form. Set cm or pixels too. Free, no ads, no sign-up. Your photo stays on your device.">
+<link rel="canonical" href="https://amirhazro.github.io/pixelfit/resize-photo-to-50kb/">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resize a photo to 50KB, free">
+<meta property="og:description" content="Pick a photo and watch it shrink until it fits the form. No ads, no sign-up.">
+<meta property="og:url" content="https://amirhazro.github.io/pixelfit/resize-photo-to-50kb/">
+<meta property="og:image" content="https://amirhazro.github.io/pixelfit/resize-photo-to-50kb/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="engine.js">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PixelFit photo resizer","url":"https://amirhazro.github.io/pixelfit/resize-photo-to-50kb/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Resizes a photo to 50KB or any file size in the browser."}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the resizer</a>
+<header class="top">
+  <a class="brand" href="#tool"><img src="icon.svg" alt="" width="36" height="36">PixelFit</a>
+  <a class="get" data-play="header" href="https://play.google.com/store/apps/details?id=app.pixelfit">Get the app</a>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Resize photo to <span class="lime" id="h1kb">50KB</span></h1>
+  <p class="lede">Pick a photo and we shrink it until it fits your form. Free, no ads, no sign-up.</p>
+</section>
+
+<section class="tool" id="tool" aria-label="Photo resizer" data-state="idle">
+  <div class="stage" id="stage">
+    <div class="idle">
+      <div class="frame" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="corner" d="M12 52V12H52M148 12H188V52M188 148V188H148M52 188H12V148"/><clipPath id="pc"><rect x="42" y="48" width="116" height="104" rx="14"/></clipPath><g class="pic"><rect x="42" y="48" width="116" height="104" rx="14"/><g clip-path="url(#pc)"><circle cx="128" cy="76" r="11"/><path d="M36 140 82 98 112 122 130 110 164 136V160H36Z"/></g></g></svg></div>
+      <button class="btn big" id="pick" type="button">Choose photo</button>
+      <p class="or"><span class="dropnote">or drop it here, or paste it. </span><button class="link" id="sample" type="button">Try a sample</button></p>
+    </div>
+
+    <div class="view" hidden>
+      <div class="compare" id="compare">
+        <canvas id="before" role="img" aria-label="Your photo before"></canvas>
+        <img id="after" alt="Your photo after resizing">
+        <span class="tag l">Before</span><span class="tag r">After</span>
+        <i class="bar" aria-hidden="true"></i>
+        <input type="range" id="slide" min="0" max="100" value="50" aria-label="Compare before and after">
+        <div class="mover" id="mover" tabindex="0" role="group" aria-label="Drag to position your photo. Arrow keys also move it." hidden></div>
+      </div>
+      <div class="zoom" id="zoomrow" hidden><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="3" step="0.02" value="1"><button class="btn small" id="done" type="button">Done</button></div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+
+  <div class="panel">
+    <fieldset class="limits">
+      <legend>Biggest size the form allows</legend>
+      <div class="chips" id="chips">
+        <button type="button" data-kb="20">20 KB</button><button type="button" data-kb="50" aria-pressed="true">50 KB</button><button type="button" data-kb="100">100 KB</button><button type="button" data-kb="200">200 KB</button>
+        <label class="own"><input id="kb" type="number" inputmode="numeric" min="5" max="20000" placeholder="Other" aria-label="Another size in KB"><span>KB</span></label>
+      </div>
+    </fieldset>
+
+    <div class="scale" id="scale" role="img" aria-label="File size scale">
+      <div class="track"><i class="zone" id="zone"></i><div id="ticks"></div><b class="pin" id="pin"><span id="pinText">Your photo</span></b></div>
+      <div class="marks" id="marks" aria-hidden="true"></div>
+    </div>
+    <p class="status" id="status" role="status">Pick a photo to start.</p>
+
+    <ul class="checks" id="checks" hidden></ul>
+
+    <div class="actions" id="actions" hidden>
+      <a class="btn big" id="save" download>Download photo</a>
+      <button class="btn ghost" id="share" type="button" hidden>Share</button>
+      <button class="btn ghost" id="move" type="button" hidden>Move photo</button>
+      <button class="btn ghost" id="again" type="button">Another photo</button>
+    </div>
+
+    <details class="more" id="rule">
+      <summary>Paste the form's rule</summary>
+      <div>
+        <label for="ruleText">Copy the photo instructions from the form. We set the size for you.</label>
+        <textarea id="ruleText" rows="3" placeholder="JPG only, 20 to 50 KB, 3.5 x 4.5 cm, 300 dpi"></textarea>
+        <button class="btn small" id="ruleGo" type="button">Use this rule</button>
+        <p id="ruleOut" role="status"></p>
+      </div>
+    </details>
+
+    <details class="more" id="exact">
+      <summary>Set width, height or a minimum</summary>
+      <div class="grid">
+        <label>Width<input id="w" type="number" inputmode="decimal" min="0" step="any" placeholder="Any"></label>
+        <label>Height<input id="h" type="number" inputmode="decimal" min="0" step="any" placeholder="Any"></label>
+        <label>Unit<select id="unit"><option value="px">pixels</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">inches</option></select></label>
+        <label>DPI<input id="dpi" type="number" inputmode="numeric" min="50" max="1200" placeholder="300"></label>
+        <label>At least (KB)<input id="min" type="number" inputmode="numeric" min="0" placeholder="None"></label>
+        <button class="btn small" id="clear" type="button">Clear</button>
+      </div>
+    </details>
+  </div>
+</section>
+<p class="private"><strong>Your photo stays on this device.</strong> The work happens in your browser. Once this page has loaded, turn off your internet and it still works.</p>
+
+<section class="after-app" id="app">
+  <div class="text">
+    <h2>Forms ask for more than one photo.</h2>
+    <p>The free PixelFit app for Android also does signatures, passport-size print sheets, photo and signature in one image, PDF pages to JPG, and many photos at once. It works offline and remembers your sizes.</p>
+    <p class="fine">Free with ads. A one-time purchase removes them.</p>
+    <a class="btn big" data-play="section" href="https://play.google.com/store/apps/details?id=app.pixelfit">Get it on Google Play</a>
+    <div class="qr"><img src="qr.svg" alt="QR code for PixelFit on Google Play" width="104" height="104" loading="lazy"><p>On a computer? Point your phone's camera here.</p></div>
+  </div>
+  <div class="shots">
+    <img src="app-paste_rules.webp" width="540" height="960" loading="lazy" alt="PixelFit app reading a form's photo rules">
+    <img src="app-signature.webp" width="540" height="960" loading="lazy" alt="PixelFit app cleaning up a signature">
+    <img src="app-batch_export.webp" width="540" height="960" loading="lazy" alt="PixelFit app saving many photos at once">
+  </div>
+</section>
+
+<section class="words">
+  <div>
+    <h2>How to resize a photo to 50KB</h2>
+    <ol>
+      <li><strong>Choose your photo.</strong> JPG, PNG and WebP work in any browser. iPhone HEIC photos open in Safari.</li>
+      <li><strong>Check the size.</strong> 50 KB is already set. Pick another size, or paste the form's rule.</li>
+      <li><strong>Download it.</strong> The list under your photo shows what fits and what doesn't.</li>
+    </ol>
+    <h2>Why does it stay sharp?</h2>
+    <p>Many tools only lower the quality until the file is small, which leaves blocky faces. We first find the most pixels that still look good, then raise the quality as far as your limit allows. The marks on the scale are the real tries for your photo.</p>
+  </div>
+  <div class="faq">
+    <h2>Questions</h2>
+    <details><summary>The form says 20 to 50 KB. What do I do?</summary><p>Open “Set width, height or a minimum” and enter 20 under “At least”. Or paste the rule and we fill it in. If your photo is too small, we raise the quality first, then the pixels. If that isn't enough, we add blank data to the file. The picture doesn't change, and the list tells you.</p></details>
+    <details><summary>How do I make a 3.5 × 4.5 cm photo under 50KB?</summary><p>Enter 3.5 and 4.5, choose cm, and use 300 DPI unless the form gives another number. That makes 413 × 531 pixels. Tap “Move photo” to place your face.</p></details>
+    <details><summary>Can I resize a signature to 20KB?</summary><p>Yes. Take a photo of it, choose 20 KB and set the width and height the form asks for. To turn grey paper white and trim the edges, use the PixelFit app.</p></details>
+    <details><summary>Is 50 KB 50,000 or 51,200 bytes?</summary><p>Forms count it both ways. We stay under 50,000 bytes, so your photo passes either way.</p></details>
+    <details><summary>My photo still gets rejected. Why?</summary><p>Size is only one rule. Forms may also check the pixels, the file type, the background or your face. Read the form's instructions again and set each one it lists. This page saves JPG only.</p></details>
+    <details><summary>Do you keep my photo or its location?</summary><p>No. We never receive it. The new file also leaves out the location and camera details saved in the original.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="sticky" id="sticky" hidden><p>Signature or PDF next?</p><a class="btn small" data-play="result" href="https://play.google.com/store/apps/details?id=app.pixelfit">Get the app</a><button id="stickyClose" type="button" aria-label="Close">×</button></div>
+
+<footer><p>PixelFit is made by amirhazro, an independent developer. Always check the rules of the site you're uploading to.</p><nav aria-label="Footer"><a href="/pixelfit/privacy/">App privacy policy</a><a href="/pixelfit/terms/">Terms</a><a href="/support/">Support</a></nav></footer>
+<noscript><p class="noscript">This tool needs JavaScript, because your browser does the resizing.</p></noscript>
+</body>
+</html>
